@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean Architecture Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>Clean Architecture <span>Interactive Demo</span></h1>
+        <p>A beginner-friendly guide to structuring applications.</p>
+    </header>
+
+    <main>
+        <div class="architecture-container">
+            <!-- Frameworks and Drivers -->
+            <div class="circle layer-4" data-layer="frameworks">
+                <span class="layer-title">Frameworks & Drivers (DB, Web)</span>
+                
+                <!-- Interface Adapters -->
+                <div class="circle layer-3" data-layer="adapters">
+                    <span class="layer-title">Interface Adapters (Controllers)</span>
+                    
+                    <!-- Application Business Rules -->
+                    <div class="circle layer-2" data-layer="usecases">
+                        <span class="layer-title">Use Cases</span>
+                        
+                        <!-- Enterprise Business Rules -->
+                        <div class="circle layer-1" data-layer="entities">
+                            <span class="layer-title">Entities</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Dependency Arrows -->
+            <div class="arrows">
+                <div class="arrow">↓ Dependency Rule ↓</div>
+                <div class="arrow-text">Dependencies MUST point inwards</div>
+            </div>
+        </div>
+
+        <div class="info-panel" id="infoPanel">
+            <h2>Click on a layer to see details!</h2>
+            <p>Sikho aur samjho: Click karo alag-alag circles par.</p>
+        </div>
+
+        <div class="action-panel">
+            <h2>Test The API</h2>
+            <div class="buttons">
+                <button id="btnGood" class="btn-good">Run Good Architecture</button>
+                <button id="btnBad" class="btn-bad">Run Bad Architecture</button>
+            </div>
+            <pre id="apiResult">Awaiting action...</pre>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
